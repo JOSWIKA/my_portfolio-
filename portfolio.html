@@ -1,0 +1,252 @@
+# Save the full updated portfolio HTML into a file for download
+
+full_html = """<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Joswika S</title>
+  <meta name="description" content="Portfolio of Joswika S — Electronics & Instrumentation Engineering." />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --ink:#050816; --panel:rgba(255,255,255,.08); --line:rgba(255,255,255,.14); }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Poppins', sans-serif; background:var(--ink); color:#f8fafc; }
+    .nav-solid { background: rgba(5,8,22,0.9); backdrop-filter: blur(8px); border-bottom:1px solid var(--line); }
+    .hero { min-height:100vh; display:grid; grid-template-columns: 1.15fr .85fr; gap:2rem; }
+    @media (max-width: 900px){ .hero { grid-template-columns: 1fr; padding-top:5rem; } }
+    .glass { background:var(--panel); border:1px solid var(--line); backdrop-filter: blur(16px); border-radius:1.5rem; }
+    .card { transition:transform .35s ease, box-shadow .35s ease; }
+    .card:hover { transform: translateY(-6px); box-shadow:0 20px 50px rgba(14,165,233,.35); }
+    .title { position:relative; display:inline-block; padding-bottom:.5rem; }
+    .title::after { content:''; position:absolute; left:0; bottom:0; height:3px; width:60%;
+      background:linear-gradient(90deg,#0ea5e9,#7c3aed); border-radius:3px; box-shadow:0 0 10px #7c3aed; }
+    .project { position:relative; overflow:hidden; }
+    .project img{ width:100%; height:220px; object-fit:cover; transition: transform .6s ease; }
+    .project:hover img{ transform: scale(1.07); }
+    .overlay{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+      background:linear-gradient(180deg, transparent, rgba(0,0,0,.55)); opacity:0; transition:opacity .4s ease; }
+    .project:hover .overlay{ opacity:1; }
+    .timeline{ position:relative; margin:0 auto; max-width:900px; }
+    .timeline::before{ content:''; position:absolute; left:50%; top:0; bottom:0; width:2px;
+      background:linear-gradient(#0ea5e9,#7c3aed); transform:translateX(-50%); }
+    .t-item{ position:relative; width:50%; padding:1.25rem; }
+    .t-item:nth-child(odd){ left:0; text-align:right; }
+    .t-item:nth-child(even){ left:50%; }
+    .dot{ position:absolute; top:1.25rem; left:50%; transform:translate(-50%,-50%); width:18px; height:18px;
+      background:#7c3aed; border-radius:50%; box-shadow:0 0 10px #7c3aed; }
+    @media (max-width: 900px){
+      .timeline::before{ left:6px; }
+      .t-item, .t-item:nth-child(even){ width:100%; left:0; text-align:left; padding-left:2.25rem; }
+      .dot{ left:6px; transform:translateY(-50%); }
+    }
+    .reveal{ opacity:0; transform: translateY(20px); }
+    .reveal.show{ opacity:1; transform:none; transition: .8s ease; }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<header id="nav" class="fixed top-0 inset-x-0 z-50 transition-all">
+  <nav class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+    <a href="#" class="text-xl font-bold tracking-tight">JOSWIKA<span class="text-sky-400">.</span></a>
+    <div class="hidden md:flex gap-6 text-sm">
+      <a href="#about" class="hover:text-sky-300">About</a>
+      <a href="#skills" class="hover:text-sky-300">Skills</a>
+      <a href="#projects" class="hover:text-sky-300">Projects</a>
+      <a href="#education" class="hover:text-sky-300">Education</a>
+      <a href="#contact" class="hover:text-sky-300">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section class="pt-24 px-6 md:px-12 max-w-7xl mx-auto">
+  <div class="hero items-center">
+    <div class="space-y-6">
+      <h1 class="text-5xl md:text-6xl font-extrabold leading-tight">
+        <span class="text-sky-300">Joswika S</span>
+      </h1>
+      <p class="text-lg text-gray-200 max-w-xl">
+        Electronics & Instrumentation Engineering student crafting dependable systems and impactful projects with PLC/MATLAB/Python.
+      </p>
+      <div class="flex gap-4 pt-2">
+        <a href="#projects" class="px-6 py-3 rounded-full bg-sky-500 text-black font-semibold shadow-lg hover:brightness-110">Explore Projects</a>
+        <a href="#contact" class="px-6 py-3 rounded-full border border-sky-400 text-sky-200 hover:bg-sky-400/20">Contact</a>
+      </div>
+    </div>
+    <div class="flex justify-center md:justify-end">
+      <img src="1000215319.jpg" alt="Joswika S"
+        class="rounded-full w-[400px] h-[400px] object-cover shadow-lg border-4 border-sky-400" />
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" class="px-6 md:px-12 max-w-7xl mx-auto reveal">
+  <div class="glass p-8 md:p-10">
+    <h2 class="title text-3xl md:text-4xl font-bold mb-6">About Me</h2>
+    <p class="text-gray-200 leading-relaxed text-lg">
+      Pursuing B.E. in Electronics & Instrumentation Engineering (2022–2026) at Kongu Engineering College — CGPA 8.38 (up to 6th semester).
+      Interests: automation, embedded systems, and low-power digital design. Tools: PLC/DCS, MATLAB, Python.
+    </p>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills" class="px-6 md:px-12 max-w-7xl mx-auto py-16 reveal">
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="glass p-6 card">
+      <h3 class="text-xl font-semibold mb-4">Hard Skills</h3>
+      <ul class="space-y-2 text-gray-200">
+        <li>PLC (Siemens)</li><li>MATLAB</li><li>Process Control</li><li>C Programming</li><li>Digital Logic Design</li>
+      </ul>
+    </div>
+    <div class="glass p-6 card">
+      <h3 class="text-xl font-semibold mb-4">Soft Skills</h3>
+      <ul class="space-y-2 text-gray-200">
+        <li>Teamwork</li><li>Event Organizing</li><li>Problem Solving</li><li>Time Management</li>
+      </ul>
+    </div>
+    <div class="glass p-6 card">
+      <h3 class="text-xl font-semibold mb-4">Interests</h3>
+      <ul class="space-y-2 text-gray-200">
+        <li>Automation</li><li>Embedded Systems</li><li>Low-Power Circuits</li><li>AI for Engineering</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects" class="px-6 md:px-12 max-w-7xl mx-auto py-6 reveal">
+  <h2 class="title text-3xl md:text-4xl font-bold mb-8">Projects</h2>
+  <div class="grid md:grid-cols-3 gap-6">
+    <article class="project glass card rounded-2xl">
+      <img src="https://images.unsplash.com/photo-1542281286-9e0a16bb7366?q=80&w=1200&auto=format&fit=crop" alt="AI Crop">
+      <div class="overlay">
+        <div class="p-5 text-center">
+          <h3 class="text-xl font-semibold mb-2">AI-Driven Crop Disease Prediction</h3>
+          <p class="text-sm text-gray-200">Deep learning system for leaf disease detection (2025).</p>
+        </div>
+      </div>
+    </article>
+    <article class="project glass card rounded-2xl">
+      <img src="https://images.unsplash.com/photo-1468276311594-df7cb65d8df6?q=80&w=1200&auto=format&fit=crop" alt="Lighting">
+      <div class="overlay">
+        <div class="p-5 text-center">
+          <h3 class="text-xl font-semibold mb-2">Automatic Street Lighting</h3>
+          <p class="text-sm text-gray-200">Sensor-based prototype to reduce energy waste (2024).</p>
+        </div>
+      </div>
+    </article>
+    <article class="project glass card rounded-2xl">
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop" alt="Domino Logic">
+      <div class="overlay">
+        <div class="p-5 text-center">
+          <h3 class="text-xl font-semibold mb-2">Low-Power MAC using Domino Logic</h3>
+          <p class="text-sm text-gray-200">Area-efficient digital design verified in LTspice/Vivado (2025).</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Education -->
+<section id="education" class="px-6 md:px-12 max-w-7xl mx-auto py-6 reveal">
+  <h2 class="title text-3xl md:text-4xl font-bold mb-10">Education</h2>
+  <div class="timeline">
+    <div class="t-item">
+      <span class="dot"></span>
+      <div class="glass p-6 rounded-2xl">
+        <h3 class="text-xl font-semibold">B.E. Electronics & Instrumentation — Kongu Engineering College (2022–2026)</h3>
+        <p class="text-gray-200">CGPA: 8.38 (up to 6th semester)</p>
+      </div>
+    </div>
+    <div class="t-item">
+      <span class="dot"></span>
+      <div class="glass p-6 rounded-2xl">
+        <h3 class="text-xl font-semibold">Higher Secondary — SVB MHSS (2021–2022)</h3>
+        <p class="text-gray-200">Score: 90.6%</p>
+      </div>
+    </div>
+    <div class="t-item">
+      <span class="dot"></span>
+      <div class="glass p-6 rounded-2xl">
+        <h3 class="text-xl font-semibold">SSLC — SVB MHSS (2020)</h3>
+        <p class="text-gray-200">Score: 94.4%</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Certifications -->
+<section id="certifications" class="px-6 md:px-12 max-w-7xl mx-auto py-16 reveal">
+  <h2 class="title text-3xl md:text-4xl font-bold mb-8">Certifications</h2>
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="glass p-6 card rounded-2xl">Siemens PLC</div>
+    <div class="glass p-6 card rounded-2xl">Process Control</div>
+    <div class="glass p-6 card rounded-2xl">Digital Logic Circuits</div>
+  </div>
+</section>
+
+<!-- Achievements & Presentations -->
+<section id="achievements" class="px-6 md:px-12 max-w-7xl mx-auto py-16 reveal">
+  <h2 class="title text-3xl md:text-4xl font-bold mb-8">Achievements & Presentations</h2>
+  <ul class="space-y-4 text-gray-200">
+    <li class="glass p-5 rounded-2xl">🏆 Secured II Prize — "AI Driven Crop Disease Prediction System" at Instrrol 2k25, KEC, Perundurai.</li>
+    <li class="glass p-5 rounded-2xl">📑 Presented "Automatic Drug Dispenser System" at Kurukshetra 2K24, Anna University, Chennai.</li>
+    <li class="glass p-5 rounded-2xl">💡 Presented "Advanced Underground Leakage System" at Bannari Amman Institute of Technology, Sathyamangalam.</li>
+  </ul>
+</section>
+
+<!-- Industrial Visits / Training -->
+<section id="experience" class="px-6 md:px-12 max-w-7xl mx-auto py-16 reveal">
+  <h2 class="title text-3xl md:text-4xl font-bold mb-8">Industrial Visits & Training</h2>
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="glass p-6 rounded-2xl">
+      <h3 class="text-xl font-semibold">AGNI Steels, Perundurai</h3>
+      <p class="text-gray-200">5‑day training • Jul 2023</p>
+    </div>
+    <div class="glass p-6 rounded-2xl">
+      <h3 class="text-xl font-semibold">Mr. GOLD Oils, Perundurai</h3>
+      <p class="text-gray-200">5‑day training • Dec 2023</p>
+    </div>
+    <div class="glass p-6 rounded-2xl">
+      <h3 class="text-xl font-semibold">Benchmark Tea & Chocolate Factory, Ooty</h3>
+      <p class="text-gray-200">Industrial Visit • Oct 2024</p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="px-6 md:px-12 max-w-7xl mx-auto py-6 reveal">
+  <div class="glass p-8 rounded-2xl">
+    <h2 class="title text-3xl md:text-4xl font-bold mb-6">Get in Touch</h2>
+    <ul class="space-y-3">
+      <li>Email: <a href="mailto:joswikasakthivel@gmail.com" class="text-sky-300 hover:underline">joswikasakthivel@gmail.com</a></li>
+      <li>Phone: <a href="tel:+919363331231" class="text-sky-300 hover:underline">+91 93633 31231</a></li>
+      <li>GitHub: <a href="https://github.com/JOSWIKA" target="_blank" class="text-sky-300 hover:underline">github.com/JOSWIKA</a></li>
+      <li>LinkedIn: <a href="https://www.linkedin.com/in/joswika" target="_blank" class="text-sky-300 hover:underline">linkedin.com/in/joswika</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer class="text-center text-gray-400 border-t border-white/10 mt-12 py-6">
+  © <span id="year"></span> Joswika S. All rights reserved.
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('nav-solid', window.scrollY > 30);
+  });
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); } });
+  }, {threshold: .18});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+
+</body>
+</html>"""
